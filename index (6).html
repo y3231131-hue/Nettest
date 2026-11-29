@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Net test</title>
+<style>body{font-family:sans-serif;padding:20px;font-size:17px}button{font-size:18px;padding:14px 20px;margin-bottom:16px}pre{white-space:pre-wrap;font-size:15px}</style>
+</head><body>
+<h2>Network test</h2>
+<button onclick="run()">Run test</button>
+<pre id="out">Tap Run test.</pre>
+<script>
+async function probe(name,url){
+  try{const r=await fetch(url,{cache:"no-store"});return name+": OK (status "+r.status+")"}
+  catch(e){return name+": FAILED ("+e.name+": "+e.message+")"}
+}
+async function run(){
+  const out=document.getElementById("out");out.textContent="Testing...";
+  const lines=[];
+  lines.push(await probe("Example site","https://example.com/"));
+  lines.push(await probe("Google static","https://www.gstatic.com/generate_204"));
+  lines.push(await probe("Google","https://www.google.com/generate_204"));
+  lines.push(await probe("GitHub API","https://api.github.com/"));
+  lines.push("Page: "+location.href);
+  out.textContent=lines.join("\n\n");
+}
+</script>
+</body></html>

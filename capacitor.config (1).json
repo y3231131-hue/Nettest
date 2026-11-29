@@ -1,0 +1,8 @@
+{
+  "appId": "com.flat.nettest",
+  "appName": "NetTest",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
